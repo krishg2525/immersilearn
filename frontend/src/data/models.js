@@ -1,0 +1,512 @@
+/**
+ * Centralized 3D Model Registry
+ * 
+ * All 3D model metadata is defined here. The UI dynamically reads this file.
+ * 
+ * To add a new model:
+ * 1. Place the .glb/.gltf file in public/models/
+ * 2. Place a thumbnail in public/models/thumbnails/
+ * 3. Add/update its entry below
+ * 
+ * No React component changes are needed.
+ */
+
+const models = [
+  {
+    id: "human-heart",
+    name: "Human Heart",
+    subject: "Biology",
+    description: "Interactive 3D model of the human heart showing chambers, valves, and blood flow pathways.",
+    modelPath: "/models/human-heart.glb",
+    thumbnail: "/models/thumbnails/human-heart.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.40,
+      verticalOffset: 0.0,
+      initialRotation: [0, -0.2, 0],
+      cameraDistance: 2.6,
+    },
+    annotations: [
+      {
+        id: "ann-lv",
+        label: "Left Ventricle",
+        title: "Left Ventricle (LV)",
+        description: "Thickest muscular chamber; pumps oxygenated blood under high systolic pressure (~120 mm Hg) into the systemic circulation via the Aorta.",
+        position: [0.35, -0.25, 0.20],
+      },
+      {
+        id: "ann-ra",
+        label: "Right Atrium",
+        title: "Right Atrium (RA)",
+        description: "Thin-walled receiving chamber collecting deoxygenated systemic venous return from Superior and Inferior Vena Cava.",
+        position: [-0.35, 0.22, 0.12],
+      },
+      {
+        id: "ann-aorta",
+        label: "Aorta",
+        title: "Aorta & Aortic Arch",
+        description: "The primary systemic artery emerging from the left ventricle, branching into carotid and subclavian arteries to supply the body.",
+        position: [0.08, 0.58, 0.02],
+      },
+      {
+        id: "ann-pa",
+        label: "Pulmonary Artery",
+        title: "Pulmonary Artery Trunk",
+        description: "Transports deoxygenated blood from the right ventricle to the pulmonary capillaries for oxygenation.",
+        position: [-0.15, 0.42, 0.18],
+      },
+    ],
+  },
+  {
+    id: "respiratory-system",
+    name: "Respiratory System",
+    subject: "Biology",
+    description: "Interactive 3D model of the human respiratory system from trachea and primary bronchi to branching bronchioles and lungs.",
+    modelPath: "/models/respiratory-system.glb",
+    thumbnail: "/models/thumbnails/respiratory-system.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.45,
+      verticalOffset: 0.0,
+      initialRotation: [0, 0, 0],
+      cameraDistance: 2.6,
+    },
+    annotations: [
+      {
+        id: "ann-trachea",
+        label: "Trachea & Larynx",
+        title: "Trachea (Windpipe)",
+        description: "Fibromuscular tube supported by C-shaped cartilaginous rings preventing collapse during negative pressure inspiration.",
+        position: [0.0, 0.58, 0.05],
+      },
+      {
+        id: "ann-bronchi",
+        label: "Primary Bronchi",
+        title: "Bifurcation of Trachea (Carina)",
+        description: "Branches dividing into the right and left primary bronchi entering lung hilum alongside pulmonary vasculature.",
+        position: [0.0, 0.20, -0.02],
+      },
+      {
+        id: "ann-right-lung",
+        label: "Right Lung",
+        title: "Right Lung (3 Lobes)",
+        description: "Composed of superior, middle, and inferior lobes; separated by horizontal and oblique fissures.",
+        position: [-0.22, -0.10, 0.12],
+      },
+      {
+        id: "ann-left-lung",
+        label: "Left Lung",
+        title: "Left Lung (2 Lobes)",
+        description: "Composed of superior and inferior lobes, featuring the cardiac notch accommodating the apex of the human heart.",
+        position: [0.22, -0.10, 0.12],
+      },
+    ],
+  },
+  {
+    id: "human-skeleton",
+    name: "Human Skeleton",
+    subject: "Biology",
+    description: "Interactive 3D skeletal framework displaying the axial and appendicular skeleton, joint articulations, and protective cages.",
+    modelPath: "/models/human-skeleton.glb",
+    thumbnail: "/models/thumbnails/human-skeleton.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.45,
+      verticalOffset: 0.0,
+      initialRotation: [0, 0, 0],
+      cameraDistance: 2.8,
+    },
+    annotations: [
+      {
+        id: "ann-cranium",
+        label: "Cranium & Skull",
+        title: "Cranial Vault",
+        description: "Rigid bony structure consisting of 8 cranial and 14 facial bones enclosing and protecting the encephalon (brain).",
+        position: [0.0, 0.62, 0.05],
+      },
+      {
+        id: "ann-ribcage",
+        label: "Rib Cage & Sternum",
+        title: "Thoracic Cage",
+        description: "Composed of 12 pairs of ribs and the central sternum, safeguarding vital mediastinal viscera including heart and lungs.",
+        position: [0.0, 0.22, 0.08],
+      },
+      {
+        id: "ann-vertebrae",
+        label: "Vertebral Column",
+        title: "Spine & Vertebrae",
+        description: "Articulated column of 33 vertebrae (cervical, thoracic, lumbar, sacral, coccygeal) housing the spinal cord.",
+        position: [0.0, 0.02, -0.08],
+      },
+      {
+        id: "ann-pelvis",
+        label: "Pelvic Girdle",
+        title: "Pelvis",
+        description: "Sturdy ring of bones (ilium, ischium, pubis) transferring weight from upper body to lower appendicular limbs.",
+        position: [0.0, -0.16, 0.02],
+      },
+    ],
+  },
+  {
+    id: "animal-cell",
+    name: "Animal Cell",
+    subject: "Biology",
+    description: "Detailed 3D model of an animal cell highlighting the plasma membrane, nucleus, mitochondria, Golgi apparatus, and endoplasmic reticulum.",
+    modelPath: "/models/animal-cell.glb",
+    thumbnail: "/models/thumbnails/animal-cell.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.35,
+      verticalOffset: 0.0,
+      initialRotation: [0.15, -0.3, 0],
+      cameraDistance: 2.6,
+    },
+    annotations: [
+      {
+        id: "ann-nucleus",
+        label: "Nucleus & Nucleolus",
+        title: "Cell Nucleus",
+        description: "Double-membrane bound organelle housing genetic chromatin fibers and nucleolus responsible for ribosomal RNA transcription.",
+        position: [0.0, 0.08, 0.0],
+      },
+      {
+        id: "ann-mito",
+        label: "Mitochondria",
+        title: "Mitochondria (Powerhouse)",
+        description: "Double-membraned organelle with folded inner cristae driving oxidative phosphorylation and cellular ATP synthesis.",
+        position: [0.35, 0.18, 0.18],
+      },
+      {
+        id: "ann-er",
+        label: "Endoplasmic Reticulum",
+        title: "Endoplasmic Reticulum (ER)",
+        description: "Extensive network of membranous tubules; Rough ER with ribosomes synthesizes proteins, while Smooth ER synthesizes lipids.",
+        position: [-0.28, -0.18, 0.18],
+      },
+      {
+        id: "ann-golgi",
+        label: "Golgi Apparatus",
+        title: "Golgi Body / Apparatus",
+        description: "Flattened cisternae stacks responsible for post-translational modification, sorting, and packaging of vesicular macromolecules.",
+        position: [0.18, -0.28, -0.18],
+      },
+      {
+        id: "ann-membrane",
+        label: "Plasma Membrane",
+        title: "Plasma Membrane",
+        description: "Selectively permeable phospholipid bilayer with embedded transmembrane proteins regulating transport and cell signaling.",
+        position: [-0.58, 0.25, -0.08],
+      },
+    ],
+  },
+  {
+    id: "plant-cell",
+    name: "Plant Cell",
+    subject: "Biology",
+    description: "3D plant cell structure displaying the rigid cellulose cell wall, large central sap vacuole, and photosynthetic chloroplasts.",
+    modelPath: "/models/plant-cell.glb",
+    thumbnail: "/models/thumbnails/plant-cell.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.35,
+      verticalOffset: 0.0,
+      initialRotation: [0.1, -0.25, 0],
+      cameraDistance: 2.6,
+    },
+    annotations: [
+      {
+        id: "ann-cell-wall",
+        label: "Cell Wall",
+        title: "Cellulose Cell Wall",
+        description: "Rigid outer protective layer composed of cellulose fibrils that prevents osmotic lysis and confers mechanical tensile strength.",
+        position: [0.55, 0.18, 0.08],
+      },
+      {
+        id: "ann-chloroplast",
+        label: "Chloroplast",
+        title: "Photosynthetic Chloroplast",
+        description: "Double-membrane photosynthetic organelle containing thylakoid grana with chlorophyll for light reaction photon capture.",
+        position: [0.26, 0.35, 0.08],
+      },
+      {
+        id: "ann-vacuole",
+        label: "Central Vacuole",
+        title: "Large Central Sap Vacuole",
+        description: "Single-membrane (tonoplast) bound central reservoir maintaining turgor hydrostatic pressure and cellular osmolarity.",
+        position: [0.0, -0.08, 0.0],
+      },
+      {
+        id: "ann-plant-nucleus",
+        label: "Nucleus",
+        title: "Plant Cell Nucleus",
+        description: "Pushed toward cell periphery by the central vacuole, governing transcription and genomic regulation.",
+        position: [-0.32, 0.26, -0.18],
+      },
+    ],
+  },
+  {
+    id: "human-eye",
+    name: "Human Eye",
+    subject: "Biology",
+    description: "Interactive anatomical model of the human eye showing cornea, iris, crystalline lens, retina, fovea, and optic nerve.",
+    modelPath: "/models/human-eye.glb",
+    thumbnail: "/models/thumbnails/human-eye.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.35,
+      verticalOffset: 0.0,
+      initialRotation: [0, 0, 0],
+      cameraDistance: 2.6,
+    },
+    annotations: [
+      {
+        id: "ann-cornea",
+        label: "Cornea & Lens",
+        title: "Refractive Apparatus (Cornea & Lens)",
+        description: "Transparent anterior surface and biconvex crystalline lens that focus incoming light rays precisely onto the retina.",
+        position: [0.0, 0.0, 0.45],
+      },
+      {
+        id: "ann-retina",
+        label: "Retina & Fovea",
+        title: "Sensory Retina & Fovea Centralis",
+        description: "Inner neurosensory tunic composed of rod and cone photoreceptors mediating high-acuity photopic and scotopic vision.",
+        position: [0.0, 0.0, -0.45],
+      },
+      {
+        id: "ann-optic-nerve",
+        label: "Optic Nerve",
+        title: "Optic Nerve (CN II)",
+        description: "Bundle of over 1 million retinal ganglion cell axons transmitting visual sensory data to the occipital visual cortex.",
+        position: [-0.15, -0.05, -0.55],
+      },
+    ],
+  },
+  {
+    id: "human-ear",
+    name: "Human Ear",
+    subject: "Biology",
+    description: "3D model of outer, middle, and inner ear showing tympanum, ear ossicles, cochlea, and semicircular canals.",
+    modelPath: "/models/human-ear.glb",
+    thumbnail: "/models/thumbnails/human-ear.png",
+    available: false,
+    arAvailable: true,
+    vrAvailable: true,
+    annotations: [
+      {
+        id: "ann-cochlea",
+        label: "Cochlea",
+        title: "Inner Ear Cochlea",
+        description: "Spiral-shaped organ of Corti converting mechanical sound waves into sensory auditory nerve signals.",
+        position: [0.2, 0.0, 0.0],
+      },
+      {
+        id: "ann-semicircular",
+        label: "Semicircular Canals",
+        title: "Semicircular Canals",
+        description: "Three fluid-filled canals maintaining dynamic bodily equilibrium and angular head acceleration detection.",
+        position: [0.0, 0.3, 0.0],
+      },
+    ],
+  },
+  {
+    id: "nephron",
+    name: "Human Renal & Excretory System",
+    subject: "Biology",
+    description: "Interactive 3D anatomical model of the human renal and excretory system showing the kidneys, renal cortex, medullary pyramids, ureters, and urinary bladder.",
+    modelPath: "/models/nephron.glb",
+    thumbnail: "/models/thumbnails/nephron.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.45,
+      verticalOffset: 0.0,
+      initialRotation: [0, 0.1, 0],
+      cameraDistance: 2.6,
+    },
+    annotations: [
+      {
+        id: "ann-cortex",
+        label: "Renal Cortex",
+        title: "Renal Cortex (Ultrafiltration)",
+        description: "Outer region of the kidney containing ~1.2 million Malpighian capsules (Bowman's capsules and glomeruli) where blood plasma undergoes ultrafiltration under ~60 mm Hg hydrostatic pressure.",
+        position: [0.32, 0.42, -0.08],
+      },
+      {
+        id: "ann-pyramids",
+        label: "Renal Pyramids",
+        title: "Renal Medullary Pyramids (Loops of Henle)",
+        description: "Triangular striated tissue masses housing the hairpin Loops of Henle and collecting tubules that concentrate urine via countercurrent multiplication.",
+        position: [0.18, 0.18, -0.08],
+      },
+      {
+        id: "ann-ureter",
+        label: "Ureter",
+        title: "Renal Pelvis & Ureter",
+        description: "Funnel-shaped basin that collects urine from major and minor calyces, conveying it via peristaltic smooth muscle contractions down to the urinary bladder.",
+        position: [0.10, -0.25, 0.0],
+      },
+      {
+        id: "ann-bladder",
+        label: "Urinary Bladder",
+        title: "Urinary Bladder Reservoir",
+        description: "Hollow distensible muscular organ lined with transitional epithelium (urothelium) and the detrusor muscle, storing urine prior to micturition.",
+        position: [-0.04, -0.58, 0.08],
+      },
+    ],
+  },
+  {
+    id: "digestive-system",
+    name: "Digestive System",
+    subject: "Biology",
+    description: "Follow the journey of food through the human digestive system in 3D from mouth and esophagus to stomach and intestines.",
+    modelPath: "/models/digestive-system.glb",
+    thumbnail: "/models/thumbnails/digestive-system.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.45,
+      verticalOffset: 0.0,
+      initialRotation: [0, 0, 0],
+      cameraDistance: 2.7,
+    },
+    annotations: [
+      {
+        id: "ann-esophagus",
+        label: "Esophagus",
+        title: "Esophagus & Pharynx",
+        description: "Muscular canal conveying the masticated food bolus via rhythmic peristaltic contractions into the stomach.",
+        position: [0.0, 0.48, 0.02],
+      },
+      {
+        id: "ann-stomach",
+        label: "Stomach",
+        title: "Stomach & Gastric Rugae",
+        description: "J-shaped muscular organ secreting hydrochloric acid (HCl) and pepsinogen to break down complex dietary proteins into peptides.",
+        position: [0.08, 0.16, 0.08],
+      },
+      {
+        id: "ann-small-intestine",
+        label: "Small Intestine",
+        title: "Small Intestine (Duodenum, Jejunum, Ileum)",
+        description: "Primary site of digestion and nutrient absorption, lined with microscopic villi and microvilli dramatically increasing surface area.",
+        position: [0.0, -0.08, 0.08],
+      },
+      {
+        id: "ann-large-intestine",
+        label: "Large Intestine",
+        title: "Large Intestine (Colon)",
+        description: "Extracts water and essential electrolytes from indigestible digestive residue and compacts waste feces for excretion.",
+        position: [0.0, -0.02, 0.04],
+      },
+    ],
+  },
+  {
+    id: "solar-system",
+    name: "Solar System",
+    subject: "Astronomy",
+    description: "Explore the Sun, planets, and planetary orbital planes in an interactive 3D spatial solar system simulation.",
+    modelPath: "/models/solar-system.glb",
+    thumbnail: "/models/thumbnails/solar-system.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.50,
+      verticalOffset: 0.0,
+      initialRotation: [0.2, 0, 0],
+      cameraDistance: 2.8,
+    },
+    annotations: [
+      {
+        id: "ann-sun",
+        label: "The Sun",
+        title: "Central Star (The Sun)",
+        description: "G-type main-sequence star containing 99.86% of the system's total mass, powered by core nuclear fusion of hydrogen into helium.",
+        position: [0.0, 0.0, 0.0],
+      },
+      {
+        id: "ann-inner-planets",
+        label: "Terrestrial Planets",
+        title: "Inner Rocky Planets",
+        description: "Mercury, Venus, Earth, and Mars — dense rocky bodies located inside the main asteroid belt.",
+        position: [0.35, 0.05, 0.25],
+      },
+      {
+        id: "ann-gas-giants",
+        label: "Gas Giants",
+        title: "Outer Gas Giants",
+        description: "Jupiter and Saturn — massive hydrogen and helium planetary bodies boasting extensive ring systems and large moon families.",
+        position: [-0.65, 0.0, -0.35],
+      },
+    ],
+  },
+  {
+    id: "electric-circuit",
+    name: "Electric Circuit",
+    subject: "Physics",
+    description: "Build and examine closed electric circuits with voltage sources, switch contacts, resistors, and current pathways in 3D.",
+    modelPath: "/models/electric-circuit.glb",
+    thumbnail: "/models/thumbnails/electric-circuit.png",
+    available: true,
+    arAvailable: true,
+    vrAvailable: true,
+    viewerConfig: {
+      targetSize: 1.40,
+      verticalOffset: 0.0,
+      initialRotation: [0.3, -0.2, 0],
+      cameraDistance: 2.7,
+    },
+    annotations: [
+      {
+        id: "ann-source",
+        label: "Power Source",
+        title: "DC Voltage / Battery Source",
+        description: "Provides the electromotive force (EMF) creating a potential difference across terminals to drive free electron drift.",
+        position: [-0.35, 0.15, 0.0],
+      },
+      {
+        id: "ann-load",
+        label: "Circuit Load / Resistor",
+        title: "Resistive Load Element",
+        description: "Dissipates electrical energy through resistance following Ohm's Law (V = IR), converting current into light or thermal energy.",
+        position: [0.35, 0.15, 0.0],
+      },
+      {
+        id: "ann-conductors",
+        label: "Conducting Path",
+        title: "Closed Loop Conductor",
+        description: "Low-resistance metallic wiring providing an unbroken conductive pathway for continuous electric charge circulation.",
+        position: [0.0, -0.25, 0.15],
+      },
+    ],
+  },
+];
+
+export default models;
+
+export function getModelById(id) {
+  return models.find((m) => m.id === id) || null;
+}
+
+export function getAvailableModels() {
+  return models.filter((m) => m.available);
+}
+
+export function getModelsBySubject(subject) {
+  return models.filter((m) => m.subject === subject);
+}
