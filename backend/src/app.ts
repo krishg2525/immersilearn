@@ -20,6 +20,9 @@ import { createRateLimiter } from "./middleware/rateLimiter.js";
 
 const app = express();
 
+// Trust reverse proxy (Render, Railway, Nginx) for accurate client IPs and secure cookies
+app.set("trust proxy", 1);
+
 // Disable x-powered-by to prevent Express fingerprinting
 app.disable("x-powered-by");
 

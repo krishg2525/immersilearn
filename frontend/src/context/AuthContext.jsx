@@ -1,7 +1,10 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { authAPI, setAccessToken, refreshAccessToken } from "@/lib/api";
 
-const AuthContext = createContext(null);
+const AUTH_CONTEXT_KEY = Symbol.for("immersilearn.AuthContext");
+const AuthContext =
+  globalThis[AUTH_CONTEXT_KEY] ||
+  (globalThis[AUTH_CONTEXT_KEY] = createContext(null));
 
 export const DEFAULT_STUDENT_USER = {
   id: "user-1",

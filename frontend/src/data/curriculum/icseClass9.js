@@ -622,9 +622,9 @@ export const icseClass9Curriculum = {
                   topicId: "icse-9-top-teeth-digestion",
                   title: "Enzymatic Digestion & The Hepatic Portal System",
                   duration: "50 min",
-                  type: "lesson",
+                  type: "3d-lesson",
                   status: "not-started",
-                  modelId: null,
+                  modelId: "digestive-system",
                   order: 3,
                   objectives: [
                     "Map substrate, enzyme, optimum pH, and end-products from mouth to ileum",

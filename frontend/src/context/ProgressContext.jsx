@@ -4,7 +4,10 @@ import { progressAPI, attemptsAPI } from "@/lib/api";
 import courses from "@/data/courses";
 import { getLessonsByCourse } from "@/data/lessons";
 
-const ProgressContext = createContext(null);
+const PROGRESS_CONTEXT_KEY = Symbol.for("immersilearn.ProgressContext");
+const ProgressContext =
+  globalThis[PROGRESS_CONTEXT_KEY] ||
+  (globalThis[PROGRESS_CONTEXT_KEY] = createContext(null));
 
 const availableCourseIds = new Set(courses.filter((c) => c.isAvailable !== false).map((c) => c.id));
 const availableLessonIds = new Set(
